@@ -1,103 +1,68 @@
-# 📄 Plagiarism Checker using Python (CSV-Based)
+# Plagiarism-checker-Python
 
-## 🔍 Project Overview
-This project is a **simple and cost-effective plagiarism checker** built using **Python** and basic **Natural Language Processing (NLP)** techniques.  
-It compares multiple pieces of text from a **CSV file** and calculates their similarity scores using **TF-IDF** and **Cosine Similarity**.
+This repo consists of a source code of a Python script which detects plagiarism in a textual document using **cosine similarity**.
 
-This tool can be used to detect potential plagiarism in essays, assignments, or articles.
+[![Become a patron](pictures/become_a_patron_button.png)](https://www.patreon.com/kalebujordan)
 
----
+## How is it Done?
 
-## ✨ Features
-- Reads text from a CSV file (`InterviewBit.csv`).
-- Uses **NLTK** for:
-  - Tokenization
-  - Stemming (Porter Stemmer)
-- Vectorizes text using **TF-IDF**.
-- Calculates **Cosine Similarity** between each pair of documents.
-- Outputs similarity scores (0 → no similarity, 1 → identical).
+You might be wondering how plagiarism detection on textual data is done, well it ain't as complicated as you may think.
 
----
+We all know that computers are good with numbers; so in order to compute the similarity between two text documents, the textual raw data is transformed into vectors => arrays of numbers and from that, we make use of basic knowledge of vectors to compute the similarity between them.
 
-## 📂 Project Structure
-Week_4/
-│-- main.py # Main Python script to run the plagiarism checker
-│-- InterviewBit.csv # Input CSV containing texts to compare
-│-- requirements.txt # Python dependencies
-│-- README.md # Project documentation (this file)
+This repo contains a basic example on how to do that.
 
 
----
+## Getting Started
 
-## 📦 Requirements
-- Python 3.8+
-- pandas
-- nltk
-- scikit-learn
+To get started with the code on this repo, you need to either *clone* or *download* this repo into your machine as shown below;
 
-You can install dependencies via:
-pip install -r requirements.txt
+```bash
+git clone https://github.com/Kalebu/Plagiarism-checker-Python
+```
 
-text
-Or manually:
-pip install pandas nltk scikit-learn
+## Dependencies
 
----
+Before you begin playing with the source code, you might need to install dependencies just as shown below;
 
-## 📥 Input Format
-The `InterviewBit.csv` file should contain:
-- **A single column named `Text`**
-- Each row: one document/sentence to compare.
+```bash
+pip3 install -r requirements.txt
+```
 
-Example:
-Text
-Cats climb tall trees in the park.
-Trees have many green leaves during summer.
-Cats love to drink warm milk in the evening.
+## Running the App
 
+To run this code you need to have your textual documents in your project directory with the **.txt** extension. When you run the script, it will automatically load all the documents with that extension and then compute the similarities between them as shown below;
 
----
+```bash
+$-> cd Plagiarism-checker-Python
+$ Plagiarism-checker-Python-> python3 app.py
+('john.txt', 'juma.txt', 0.5465972177348937)
+('fatma.txt', 'john.txt', 0.14806887549598566)
+('fatma.txt', 'juma.txt', 0.18643448370323362)
 
-## ⚙️ How to Run
-1. Place `main.py` and `InterviewBit.csv` in the **same folder**.
-2. Open a terminal in that folder and run:
-python main.py
+```
 
+## A Python Library?
 
----
+Would you like to use a Python library instead to help you compare strings and documents without spending time writing the vectorizers by yourself, then take a look at [Pysimilar](https://github.com/Kalebu/pysimilar).
 
-## 🖥️ Output
-Example output:
-Documents 0 and 1 similarity: 0.0611
-Documents 0 and 2 similarity: 0.2606
-Documents 1 and 2 similarity: 0.0
+## Explore it 
 
-- **Closer to `1.0`** → more similar (possible plagiarism)
-- **Closer to `0.0`** → almost no similarity
+Explore it and twist it to your own use case. In case of any questions feel free to reach me directly at *isaackeinstein@gmail.com*.
 
----
+## Issues
 
-## 🛠️ How It Works (Internals)
-1. **Read the data** → load CSV into a Python list.
-2. **Preprocess with NLTK** → lowercase, tokenize, remove non-alphabetic words, stem.
-3. **Vectorize with TF-IDF** → turn text into numerical arrays.
-4. **Calculate Cosine Similarity** → compare all document pairs.
-5. **Display Results** → print similarity percentages.
+In case you have any difficulties or issues while trying to run the script
+you can raise an issue. 
 
----
+## Pull Requests
 
-## 📌 Possible Improvements
-- Highlight only pairs above a certain similarity threshold.
-- Output results to a CSV or Excel instead of console.
-- Support direct text file input (`.txt`) in addition to CSV.
-- Use advanced NLP embeddings (BERT, spaCy) for better accuracy.
+If you have something to add, I welcome pull requests on improvement; your helpful contribution will be merged as soon as possible.
 
----
+## Give it a Star
 
-## 📜 License
-This project is open-source. You are free to modify and use it for educational purposes.
+If you find this repo useful, give it a star so that many people can get to know it.
 
----
+## Credits
 
-## 👨‍💻 Author
-Developed by *[Rohan Pimparkar]*
+All the credit goes to [kalebu](https://github.com/kalebu).
